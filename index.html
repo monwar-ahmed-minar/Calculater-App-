@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="calculator" role="main" aria-label="Calculator">
+
+    <div class="brand">CALC&nbsp;∙&nbsp;PRO</div>
+
+    <div class="display-shell" aria-live="polite">
+      <div class="expression" id="expression">&nbsp;</div>
+      <div class="display-value" id="display">0</div>
+    </div>
+
+    <div class="buttons">
+
+      <button class="clear" onclick="calc.clear()">C</button>
+      <button class="del" onclick="calc.del()">DEL</button>
+      <button class="op" onclick="calc.inputOp('%')">%</button>
+      <button class="op" onclick="calc.inputOp('÷')">÷</button>
+
+      <button onclick="calc.inputNum('7')">7</button>
+      <button onclick="calc.inputNum('8')">8</button>
+      <button onclick="calc.inputNum('9')">9</button>
+      <button class="op" onclick="calc.inputOp('×')">×</button>
+
+      <button onclick="calc.inputNum('4')">4</button>
+      <button onclick="calc.inputNum('5')">5</button>
+      <button onclick="calc.inputNum('6')">6</button>
+      <button class="op" onclick="calc.inputOp('−')">−</button>
+
+      <button onclick="calc.inputNum('1')">1</button>
+      <button onclick="calc.inputNum('2')">2</button>
+      <button onclick="calc.inputNum('3')">3</button>
+      <button class="op" onclick="calc.inputOp('+')">+</button>
+
+      <button class="span2" onclick="calc.inputNum('0')">0</button>
+      <button onclick="calc.inputDot()">.</button>
+      <button class="eq" onclick="calc.evaluate()">=</button>
+
+    </div>
+  </div>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>

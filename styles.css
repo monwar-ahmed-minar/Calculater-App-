@@ -1,0 +1,173 @@
+/* ── CSS Variables ── */
+:root {
+  --bg: #0d0d0f;
+  --shell-top: #1a1a1f;
+  --shell-bottom: #111115;
+  --display-bg: #0a120a;
+  --display-glow: #1aff7033;
+  --text-green: #3dff9a;
+  --text-dim: #1e8c4f;
+  --btn-face: #1c1c22;
+  --btn-top: #222228;
+  --btn-shadow-dark: #0a0a0d;
+  --btn-shadow-light: #2a2a34;
+  --accent-op: #00c57a;
+  --accent-eq: #00e88b;
+  --accent-clear: #ff4e6a;
+  --accent-del: #ff8c42;
+  --radius: 24px;
+  --btn-radius: 14px;
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 50%, #0d1f12 0%, var(--bg) 70%);
+  font-family: 'Rajdhani', sans-serif;
+  padding: 20px;
+}
+
+/* Calculator shell */
+.calculator {
+  width: 340px;
+  background: linear-gradient(160deg, var(--shell-top), var(--shell-bottom));
+  border-radius: var(--radius);
+  padding: 28px 24px 26px;
+  box-shadow:
+    8px 8px 24px #06060833,
+    -4px -4px 16px #ffffff08,
+    0 0 0 1px #ffffff06,
+    inset 0 1px 0 #ffffff0a;
+  position: relative;
+  overflow: hidden;
+}
+
+.calculator::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(170deg, #ffffff09 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.brand {
+  text-align: right;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #ffffff18;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Display */
+.display-shell {
+  background: var(--display-bg);
+  border-radius: 12px;
+  padding: 14px 18px 12px;
+  margin-bottom: 22px;
+  box-shadow:
+    inset 2px 3px 10px #000000cc,
+    inset -1px -1px 6px #1aff7011,
+    0 0 0 1px #000000aa;
+  position: relative;
+  overflow: hidden;
+}
+
+.display-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    #00ff6605 3px,
+    #00ff6605 4px
+  );
+  pointer-events: none;
+}
+
+.expression {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+  min-height: 18px;
+  text-align: right;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.display-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 36px;
+  color: var(--text-green);
+  text-align: right;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 8px #3dff9a66,
+    0 0 24px #3dff9a33;
+  transition: font-size 0.15s ease;
+}
+
+/* Buttons */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  all: unset;
+  cursor: pointer;
+  height: 64px;
+  border-radius: var(--btn-radius);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--btn-top), var(--btn-face));
+  color: #d0d0e0;
+  box-shadow:
+    4px 4px 10px var(--btn-shadow-dark),
+    -2px -2px 8px var(--btn-shadow-light),
+    inset 0 1px 0 #ffffff0a;
+  transition: 0.15s ease;
+}
+
+button:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.93);
+}
+
+button.op { color: var(--accent-op); }
+button.eq {
+  background: linear-gradient(145deg, #00c57a, #009e5e);
+  color: #fff;
+}
+button.clear { color: var(--accent-clear); }
+button.del { color: var(--accent-del); }
+
+button.span2 {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* Mobile */
+@media (max-width: 400px) {
+  .calculator { width: 100%; }
+}
